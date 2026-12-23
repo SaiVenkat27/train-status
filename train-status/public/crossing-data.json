@@ -1,0 +1,103 @@
+{
+  "crossing": {
+    "id": "MBNR-LC-01",
+    "name": "Mahabubnagar Railway Crossing",
+    "lat": 16.74136,
+    "lon": 77.98225,
+    "typicalClosureMinutes": 4
+  },
+  "trains": [
+    {
+      "number": "12727",
+      "name": "Godavari Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "06:15",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 5,
+      "isFreight": false
+    },
+    {
+      "number": "12728",
+      "name": "Godavari Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "14:30",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 8,
+      "isFreight": false
+    },
+    {
+      "number": "17221",
+      "name": "Kakinada Port - Mumbai LTT Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "09:45",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 10,
+      "isFreight": false
+    },
+    {
+      "number": "17222",
+      "name": "Mumbai LTT - Kakinada Port Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "18:20",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 12,
+      "isFreight": false
+    },
+    {
+      "number": "57425",
+      "name": "Kacheguda - Guntakal Passenger",
+      "type": "passenger",
+      "direction": "up",
+      "scheduledCrossingTime": "07:30",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 15,
+      "isFreight": false
+    },
+    {
+      "number": "57426",
+      "name": "Guntakal - Kacheguda Passenger",
+      "type": "passenger",
+      "direction": "down",
+      "scheduledCrossingTime": "16:00",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 18,
+      "isFreight": false
+    },
+    {
+      "number": "40101",
+      "name": "Freight Train",
+      "type": "freight",
+      "direction": "up",
+      "scheduledCrossingTime": "02:00",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 20,
+      "isFreight": true
+    },
+    {
+      "number": "40102",
+      "name": "Freight Train",
+      "type": "freight",
+      "direction": "down",
+      "scheduledCrossingTime": "11:00",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 25,
+      "isFreight": true
+    },
+    {
+      "number": "40103",
+      "name": "Freight Train",
+      "type": "freight",
+      "direction": "up",
+      "scheduledCrossingTime": "22:30",
+      "days": [1, 2, 3, 4, 5, 6, 7],
+      "typicalDelayMinutes": 30,
+      "isFreight": true
+    }
+  ],
+  "lastUpdated": "2025-01-15T10:30:00Z",
+  "source": "Manual seed - South Central Railway timetable"
+}
