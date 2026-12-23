@@ -22,12 +22,12 @@ interface NextTrainCardProps {
 }
 
 export function NextTrainCard({ train, index }: NextTrainCardProps) {
-  const { train: t, estimatedCrossing, estimatedClosureEnd, delayMinutes, confidence } = train;
+  const { train: t, estimatedCrossing, estimatedClosureStart, estimatedClosureEnd, delayMinutes, confidence } = train;
   const type = typeConfig[t.type];
   const conf = confidenceConfig[confidence];
   const isNext = index === 0;
   const now = new Date();
-  const isActive = estimatedCrossing <= now && estimatedClosureEnd > now;
+  const isActive = estimatedClosureStart <= now && estimatedClosureEnd > now;
 
   return (
     <div className={`relative p-4 rounded-xl border transition-all ${

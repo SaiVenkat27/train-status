@@ -1,12 +1,21 @@
 import type { TrainSchedule, NextTrain, CrossingStatus, ConfidenceLevel, CrossingConfig } from '../types/crossing';
-import { addMinutes, isAfter, format } from 'date-fns';
+import { addDays, addMinutes, isAfter, format } from 'date-fns';
+
+const CLOSING_SOON_MINUTES = 10;
 
 /**
- * Check if a train runs on a given day
+ * Check if a train is in the timetable on a date, whatever its running days
+ */
+export function isTrainValidOn(train: TrainSchedule, date: Date): boolean {
+  const day = format(date, 'yyyy-MM-dd');
+  return (!train.validFrom || day >= train.validFrom) && (!train.validUntil || day <= train.validUntil);
+}
+
+/**
+ * Check if a train passes the crossing on a given day
  */
 export function trainRunsToday(train: TrainSchedule, date: Date = new Date()): boolean {
-  const day = date.getDay(); // 0 = Sunday
-  return train.days.includes(day);
+  return train.days.includes(date.getDay()) && isTrainValidOn(train, date);
 }
 
 /**
@@ -25,6 +34,23 @@ export function parseTimeToDate(timeStr: string, baseDate: Date = new Date()): D
 export function getEstimatedCrossing(train: TrainSchedule, baseDate: Date = new Date()): Date {
   const scheduled = parseTimeToDate(train.scheduledCrossingTime, baseDate);
   return addMinutes(scheduled, train.typicalDelayMinutes);
+}
+
+/**
+ * Get the time the gate is expected to be down for a train.
+ * It closes before the train arrives, not when the train arrives.
+ */
+export function getClosureWindow(
+  train: TrainSchedule,
+  crossing: CrossingConfig,
+  baseDate: Date = new Date()
+): { estimatedCrossing: Date; estimatedClosureStart: Date; estimatedClosureEnd: Date } {
+  const estimatedCrossing = getEstimatedCrossing(train, baseDate);
+  return {
+    estimatedCrossing,
+    estimatedClosureStart: addMinutes(estimatedCrossing, -crossing.closesBeforeMinutes),
+    estimatedClosureEnd: addMinutes(estimatedCrossing, crossing.opensAfterMinutes),
+  };
 }
 
 /**
@@ -74,57 +100,43 @@ export function computeCrossingStatus(
   crossing: CrossingConfig,
   now: Date = new Date(),
   userVotes: Map<string, { accurate: number; inaccurate: number }> = new Map()
-): { status: CrossingStatus; nextTrains: NextTrain[]; confidence: ConfidenceLevel } {
-  const todayTrains = trains.filter(t => trainRunsToday(t, now));
-
-  // Calculate next trains with estimates
-  const nextTrains: NextTrain[] = todayTrains
-    .map(train => {
-      const scheduledCrossing = parseTimeToDate(train.scheduledCrossingTime, now);
-      const estimatedCrossing = getEstimatedCrossing(train, now);
-      const estimatedClosureEnd = addMinutes(estimatedCrossing, crossing.typicalClosureMinutes);
-      const delayMinutes = train.typicalDelayMinutes;
-      const confidence = calculateConfidence(train, userVotes);
-
-      return {
-        train,
-        scheduledCrossing,
-        estimatedCrossing,
-        estimatedClosureEnd,
-        delayMinutes,
-        confidence,
-      };
-    })
+): { status: CrossingStatus; nextTrains: NextTrain[]; reopensAt: Date | null; confidence: ConfidenceLevel } {
+  // Include the days either side, so closures and upcoming trains carry over midnight
+  const upcoming: NextTrain[] = [-1, 0, 1]
+    .map(offset => addDays(now, offset))
+    .flatMap(date =>
+      trains
+        .filter(train => trainRunsToday(train, date))
+        .map(train => ({
+          train,
+          scheduledCrossing: parseTimeToDate(train.scheduledCrossingTime, date),
+          ...getClosureWindow(train, crossing, date),
+          delayMinutes: train.typicalDelayMinutes,
+          confidence: calculateConfidence(train, userVotes),
+        }))
+    )
     .filter(t => isAfter(t.estimatedClosureEnd, now)) // Only future/active closures
-    .sort((a, b) => a.estimatedCrossing.getTime() - b.estimatedCrossing.getTime())
-    .slice(0, 5); // Next 5 trains
+    .sort((a, b) => a.estimatedCrossing.getTime() - b.estimatedCrossing.getTime());
 
-  // Determine current status
-  let status: CrossingStatus = 'open';
-  let overallConfidence: ConfidenceLevel = 'high';
+  const nextTrains = upcoming.slice(0, 5);
+  const next = upcoming[0];
 
-  if (nextTrains.length > 0) {
-    const next = nextTrains[0];
-    const timeToCrossing = next.estimatedCrossing.getTime() - now.getTime();
-    const timeToClosureEnd = next.estimatedClosureEnd.getTime() - now.getTime();
-
-    if (timeToClosureEnd <= 0) {
-      // Crossing should be open (closure ended)
-      status = 'open';
-    } else if (timeToCrossing <= 0) {
-      // Currently closed
-      status = 'closed';
-      overallConfidence = next.confidence;
-    } else if (timeToCrossing <= 10 * 60 * 1000) {
-      // Closing within 10 minutes
-      status = 'closing-soon';
-      overallConfidence = next.confidence;
-    } else {
-      status = 'open';
+  if (next && next.estimatedClosureStart <= now) {
+    // The gate stays down when the next train is due before it would reopen
+    let reopensAt = next.estimatedClosureEnd;
+    for (const t of upcoming) {
+      if (t.estimatedClosureStart > reopensAt) break;
+      reopensAt = t.estimatedClosureEnd;
     }
+    return { status: 'closed', nextTrains, reopensAt, confidence: next.confidence };
   }
 
-  return { status, nextTrains, confidence: overallConfidence };
+  if (next && next.estimatedClosureStart <= addMinutes(now, CLOSING_SOON_MINUTES)) {
+    return { status: 'closing-soon', nextTrains, reopensAt: null, confidence: next.confidence };
+  }
+
+  // Never highly confident: freight and late trains are not in the timetable
+  return { status: 'open', nextTrains, reopensAt: null, confidence: 'medium' };
 }
 
 /**

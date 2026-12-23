@@ -9,6 +9,7 @@ export function StatusView() {
   const {
     currentStatus,
     nextTrains,
+    reopensAt,
     confidence,
     lastUpdated,
     userVote,
@@ -65,20 +66,16 @@ export function StatusView() {
           {currentStatus !== 'open' && nextTrains.length > 0 && (
             <div className="text-center">
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                {currentStatus === 'closed' ? 'Crossing closed until' : 'Crossing closes in'}
+                {currentStatus === 'closed' ? 'Crossing closed until' : 'Crossing closes at about'}
               </p>
               <p className="text-3xl font-mono font-bold text-gray-900 dark:text-gray-100">
                 {formatDisplayTime(
-                  currentStatus === 'closed'
-                    ? nextTrains[0].estimatedClosureEnd
-                    : nextTrains[0].estimatedCrossing
+                  reopensAt ?? nextTrains[0].estimatedClosureStart
                 )}
               </p>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                 {getRelativeTime(
-                  currentStatus === 'closed'
-                    ? nextTrains[0].estimatedClosureEnd
-                    : nextTrains[0].estimatedCrossing
+                  reopensAt ?? nextTrains[0].estimatedClosureStart
                 )}
               </p>
             </div>
@@ -86,9 +83,9 @@ export function StatusView() {
 
           {currentStatus === 'open' && nextTrains.length > 0 && (
             <div className="text-center text-gray-600 dark:text-gray-400">
-              <p>Next crossing in {getRelativeTime(nextTrains[0].estimatedCrossing)}</p>
+              <p>Gate next closes {getRelativeTime(nextTrains[0].estimatedClosureStart)}</p>
               <p className="text-lg font-mono font-semibold text-gray-900 dark:text-gray-100 mt-1">
-                {formatDisplayTime(nextTrains[0].estimatedCrossing)}
+                {formatDisplayTime(nextTrains[0].estimatedClosureStart)}
               </p>
             </div>
           )}
@@ -127,10 +124,10 @@ export function StatusView() {
       <div className="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 pt-4 border-t border-gray-200 dark:border-gray-700">
         <div className="flex items-center gap-1">
           <Info className="w-3 h-3" />
-          <span>Schedule-based predictions with historical delay estimates</span>
+          <span>Based on the timetable. Freight, late and special trains may not be listed, so always check the gate.</span>
         </div>
         <div className="flex items-center gap-1">
-          <span>Last updated: {lastUpdated ? formatDisplayTime(lastUpdated) : '—'}</span>
+          <span>Timetable from {lastUpdated ? lastUpdated.toLocaleDateString() : '—'}</span>
           <button
             onClick={refresh}
             className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors"

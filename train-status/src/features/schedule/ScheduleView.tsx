@@ -1,5 +1,5 @@
 import { useCrossingState } from '../../hooks/useCrossingState';
-import { formatDisplayTime, getRelativeTime, trainRunsToday } from '../../utils/schedule';
+import { formatDisplayTime, getClosureWindow, getRelativeTime, isTrainValidOn, trainRunsToday } from '../../utils/schedule';
 import type { TrainSchedule } from '../../types/crossing';
 import { Train, Clock, Calendar } from 'lucide-react';
 
@@ -16,15 +16,16 @@ const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 interface ScheduleRowProps {
   train: TrainSchedule;
   estimatedCrossing: Date;
+  estimatedClosureStart: Date;
   estimatedClosureEnd: Date;
   delayMinutes: number;
   isToday: boolean;
 }
 
-function ScheduleRow({ train, estimatedCrossing, estimatedClosureEnd, delayMinutes, isToday }: ScheduleRowProps) {
+function ScheduleRow({ train, estimatedCrossing, estimatedClosureStart, estimatedClosureEnd, delayMinutes, isToday }: ScheduleRowProps) {
   const type = typeConfig[train.type];
   const now = new Date();
-  const isActive = estimatedCrossing <= now && estimatedClosureEnd > now;
+  const isActive = estimatedClosureStart <= now && estimatedClosureEnd > now;
   const isPast = estimatedClosureEnd <= now;
 
   return (
@@ -74,7 +75,7 @@ function ScheduleRow({ train, estimatedCrossing, estimatedClosureEnd, delayMinut
           {formatDisplayTime(estimatedClosureEnd)}
         </div>
         <div className="text-xs text-gray-500 dark:text-gray-400">
-          4 min closure
+          closes {formatDisplayTime(estimatedClosureStart)}
         </div>
       </td>
       <td className="px-4 py-3 text-center">
@@ -113,7 +114,7 @@ function ScheduleRow({ train, estimatedCrossing, estimatedClosureEnd, delayMinut
 }
 
 export function ScheduleView() {
-  const { events, lastUpdated, isLoading, error, refresh } = useCrossingState();
+  const { events, crossing, lastUpdated, isLoading, error, refresh } = useCrossingState();
   const now = new Date();
 
   if (isLoading) {
@@ -125,7 +126,7 @@ export function ScheduleView() {
     );
   }
 
-  if (error) {
+  if (error || !crossing) {
     return (
       <div className="p-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-center">
         <p className="text-red-800 dark:text-red-200">Failed to load schedule</p>
@@ -137,26 +138,22 @@ export function ScheduleView() {
   }
 
   const todayTrains = events.filter(t => trainRunsToday(t, now));
-  const otherTrains = events.filter(t => !trainRunsToday(t, now));
+  const validTrains = events.filter(t => isTrainValidOn(t, now));
+  const otherTrains = validTrains.filter(t => !trainRunsToday(t, now));
 
   const renderTrainRows = (trains: TrainSchedule[], isToday: boolean) => {
     if (trains.length === 0) return null;
 
     return trains
       .map(train => {
-        const estimatedCrossing = new Date(now);
-        const [hours, minutes] = train.scheduledCrossingTime.split(':').map(Number);
-        estimatedCrossing.setHours(hours, minutes, 0, 0);
-        estimatedCrossing.setMinutes(estimatedCrossing.getMinutes() + train.typicalDelayMinutes);
-
-        const estimatedClosureEnd = new Date(estimatedCrossing);
-        estimatedClosureEnd.setMinutes(estimatedClosureEnd.getMinutes() + 4); // typical closure
+        const { estimatedCrossing, estimatedClosureStart, estimatedClosureEnd } = getClosureWindow(train, crossing, now);
 
         return (
           <ScheduleRow
             key={`${train.number}-${train.scheduledCrossingTime}`}
             train={train}
             estimatedCrossing={estimatedCrossing}
+            estimatedClosureStart={estimatedClosureStart}
             estimatedClosureEnd={estimatedClosureEnd}
             delayMinutes={train.typicalDelayMinutes}
             isToday={isToday}
@@ -181,7 +178,7 @@ export function ScheduleView() {
           </span>
           <span className="flex items-center gap-1">
             <Train className="w-4 h-4" />
-            {events.length} total in schedule
+            {validTrains.length} total in schedule
           </span>
         </div>
         <button
@@ -302,7 +299,7 @@ export function ScheduleView() {
       <div className="text-xs text-gray-500 dark:text-gray-400 text-center pt-4 border-t border-gray-200 dark:border-gray-700">
         Schedule last updated: {lastUpdated ? lastUpdated.toLocaleString() : '—'}
         <br />
-        Source: Manual seed - South Central Railway timetable
+        Source: etrain.info timetable for Mahbubnagar and Mahbubnagar Town Halt
       </div>
     </div>
   );
