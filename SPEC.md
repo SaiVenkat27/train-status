@@ -62,7 +62,7 @@ The app shows a prominent status badge (OPEN/CLOSED/CLOSING SOON), next 5 trains
 - **Schema** (from prototype):
   ```ts
   interface CrossingData {
-    crossing: { id, name, lat, lon, typicalClosureMinutes };
+    crossing: { id, name, lat, lon, closesBeforeMinutes, opensAfterMinutes };
     trains: TrainSchedule[];
     lastUpdated: ISO8601;
     source: string;
@@ -73,10 +73,11 @@ The app shows a prominent status badge (OPEN/CLOSED/CLOSING SOON), next 5 trains
     scheduledCrossingTime: 'HH:mm',
     days: number[], // 0=Sun..6=Sat
     typicalDelayMinutes: number,
-    isFreight?: boolean;
+    isFreight?: boolean,
+    validFrom?: 'yyyy-MM-dd', validUntil?: 'yyyy-MM-dd';
   }
   ```
-- **Manual seed data** for 9 trains (3 express pairs, 1 passenger pair, 3 freight) covering Mahabubnagar on South Central Railway
+- **Manually collected timetable** of 83 trains that pass the crossing, about 175 m from Mahbubnagar Town Halt (MHBT). Times are the published MHBT times, or else estimated from Mahbubnagar (MBNR): departure + 2 min southbound, arrival - 3 min northbound. Freight is not published, so it is not listed
 - **GitHub Actions weekly cron** (Mondays 2 AM UTC) + `workflow_dispatch` for manual runs
 - **Update script** (`scripts/update-schedule.ts`) structured for future GTFS-RT integration
 
@@ -86,7 +87,7 @@ The app shows a prominent status badge (OPEN/CLOSED/CLOSING SOON), next 5 trains
 - `getEstimatedCrossing(train, baseDate)` — scheduled + typicalDelayMinutes
 - `calculateConfidence(train, userVotes)` — base by type (express=90, passenger=75, freight=60) adjusted by vote ratio
 - `computeCrossingStatus(trains, crossing, now, userVotes)` — returns `{ status, nextTrains[], confidence }`
-  - Status logic: `closed` if within closure window, `closing-soon` if ≤10 min to crossing, else `open`
+  - Status logic: `closed` from `closesBeforeMinutes` before a train to `opensAfterMinutes` after it, `closing-soon` if ≤10 min to closing, else `open`
   - Next trains: filtered to future/active, sorted by estimated crossing, top 5
 
 ### UI Components

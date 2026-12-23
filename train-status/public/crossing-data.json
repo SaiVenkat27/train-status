@@ -4,172 +4,1120 @@
     "name": "Mahabubnagar Railway Crossing",
     "lat": 16.74136,
     "lon": 77.98225,
-    "typicalClosureMinutes": 4
+    "closesBeforeMinutes": 5,
+    "opensAfterMinutes": 3
   },
+  "lastUpdated": "2026-12-23T00:00:00+05:30",
+  "source": "etrain.info timetable for Mahbubnagar (MBNR) and Mahbubnagar Town Halt (MHBT)",
   "trains": [
     {
-      "number": "12727",
-      "name": "Godavari Express",
-      "type": "express",
-      "direction": "up",
-      "scheduledCrossingTime": "06:15",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "typicalDelayMinutes": 5,
-      "isFreight": false
-    },
-    {
-      "number": "12728",
-      "name": "Godavari Express",
+      "number": "17059",
+      "name": "Charlapalli - Tiruchanur Express",
       "type": "express",
       "direction": "down",
-      "scheduledCrossingTime": "14:30",
+      "scheduledCrossingTime": "00:19",
       "days": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
+        1
       ],
-      "typicalDelayMinutes": 8,
-      "isFreight": false
+      "typicalDelayMinutes": 0
     },
     {
-      "number": "17221",
-      "name": "Kakinada Port - Mumbai LTT Express",
+      "number": "12193",
+      "name": "Yesvantpur - Jabalpur Express",
       "type": "express",
       "direction": "up",
-      "scheduledCrossingTime": "09:45",
+      "scheduledCrossingTime": "00:53",
       "days": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
+        1
       ],
-      "typicalDelayMinutes": 10,
-      "isFreight": false
+      "typicalDelayMinutes": 0
     },
     {
-      "number": "17222",
-      "name": "Mumbai LTT - Kakinada Port Express",
+      "number": "17022",
+      "name": "Vasco da Gama - Hyderabad Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "00:53",
+      "days": [
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17040",
+      "name": "Vasco da Gama - Secunderabad Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "00:53",
+      "days": [
+        0,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "19302",
+      "name": "Yesvantpur - Dr. Ambedkar Nagar Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "00:53",
+      "days": [
+        3
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "11085",
+      "name": "SMVT Bengaluru - Gwalior Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "01:10",
+      "days": [
+        1
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12765",
+      "name": "Tirupati - Amravati Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "01:32",
+      "days": [
+        0,
+        3
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12769",
+      "name": "Seven Hills Express (Tirupati - Secunderabad)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "01:32",
+      "days": [
+        2,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12976",
+      "name": "Jaipur - Mysuru Express",
       "type": "express",
       "direction": "down",
-      "scheduledCrossingTime": "18:20",
+      "scheduledCrossingTime": "01:52",
       "days": [
+        3,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17604",
+      "name": "Yelahanka - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "02:25",
+      "days": [
+        0,
         1,
         2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ],
-      "typicalDelayMinutes": 12,
-      "isFreight": false
+      "typicalDelayMinutes": 0
     },
     {
-      "number": "57425",
+      "number": "12194",
+      "name": "Jabalpur - Yesvantpur Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "02:42",
+      "days": [
+        0
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12252",
+      "name": "Wainganga Express (Korba - Yesvantpur)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "02:42",
+      "days": [
+        1,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "16004",
+      "name": "Nagarsol - Chennai Central Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "02:42",
+      "days": [
+        2
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "22684",
+      "name": "Lucknow - Yesvantpur Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "02:42",
+      "days": [
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12786",
+      "name": "Ashokapuram - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "03:10",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0,
+      "validUntil": "2027-01-02"
+    },
+    {
+      "number": "17686",
+      "name": "Ashokapuram - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "03:15",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0,
+      "validFrom": "2027-01-03"
+    },
+    {
+      "number": "17437",
+      "name": "Tirupati - Pandharpur Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "03:35",
+      "days": [
+        0
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "04114",
+      "name": "Hubballi - Prayagraj Special",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "03:37",
+      "days": [
+        3
+      ],
+      "typicalDelayMinutes": 0,
+      "validFrom": "2026-06-10",
+      "validUntil": "2026-12-30"
+    },
+    {
+      "number": "17060",
+      "name": "Tiruchanur - Charlapalli Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "03:37",
+      "days": [
+        2
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12798",
+      "name": "Venkatadri Express (Chittoor - Kacheguda)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "03:55",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17251",
+      "name": "Guntur - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "04:45",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17651",
+      "name": "Chengalpattu - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "05:10",
+      "days": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17654",
+      "name": "Puducherry - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "05:10",
+      "days": [
+        1,
+        3,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12649",
+      "name": "Karnataka Sampark Kranti (Yesvantpur - Hazrat Nizamuddin)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "06:01",
+      "days": [
+        0,
+        1,
+        2,
+        4,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "20703",
+      "name": "Vande Bharat (Kacheguda - Yesvantpur)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "06:57",
+      "days": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12789",
+      "name": "Kacheguda - Kumta Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "07:32",
+      "days": [
+        2,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "22715",
+      "name": "Kacheguda - Madurai Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "07:32",
+      "days": [
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "07114",
+      "name": "Kollam - Charlapalli Special",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "07:37",
+      "days": [
+        5
+      ],
+      "typicalDelayMinutes": 0,
+      "validFrom": "2026-12-18",
+      "validUntil": "2027-01-15"
+    },
+    {
+      "number": "17028",
+      "name": "Hundry Express (Kurnool City - Hyderabad)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "07:45",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "19713",
+      "name": "Jaipur - Kurnool City Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "08:02",
+      "days": [
+        1
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17254",
+      "name": "Chhatrapati Sambhajinagar - Guntur Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "08:14",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12251",
+      "name": "Wainganga Express (Yesvantpur - Korba)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "08:15",
+      "days": [
+        3,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12647",
+      "name": "Kongu Express (Coimbatore - Hazrat Nizamuddin)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "08:15",
+      "days": [
+        1
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "15024",
+      "name": "Yesvantpur - Gorakhpur Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "08:15",
+      "days": [
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "22683",
+      "name": "Yesvantpur - Lucknow Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "08:15",
+      "days": [
+        2
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17693",
+      "name": "Kacheguda - Raichur Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "08:46",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17436",
+      "name": "Kurnool City - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "09:35",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17023",
+      "name": "Tungabhadra Express (Kacheguda - Kurnool City)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "09:52",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "16354",
+      "name": "Nagercoil - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "10:05",
+      "days": [
+        0
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "22716",
+      "name": "Madurai - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "10:05",
+      "days": [
+        1
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12650",
+      "name": "Karnataka Sampark Kranti (Hazrat Nizamuddin - Yesvantpur)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "10:22",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17616",
+      "name": "Tuticorin - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "10:22",
+      "days": [
+        4
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12648",
+      "name": "Kongu Express (Hazrat Nizamuddin - Coimbatore)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "10:32",
+      "days": [
+        4
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12708",
+      "name": "AP Sampark Kranti (Hazrat Nizamuddin - Tirupati)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "10:42",
+      "days": [
+        1,
+        4,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17438",
+      "name": "Pandharpur - Tirupati Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "10:44",
+      "days": [
+        1
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "19560",
+      "name": "Okha - Tirupati Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "10:52",
+      "days": [
+        3
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17021",
+      "name": "Hyderabad - Vasco da Gama Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "11:42",
+      "days": [
+        4
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17039",
+      "name": "Secunderabad - Vasco da Gama Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "11:42",
+      "days": [
+        3,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "77647",
+      "name": "Kacheguda - Raichur Passenger",
+      "type": "passenger",
+      "direction": "down",
+      "scheduledCrossingTime": "11:54",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "57411",
+      "name": "Guntakal - Bodhan Passenger",
+      "type": "passenger",
+      "direction": "up",
+      "scheduledCrossingTime": "12:00",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "57412",
       "name": "Kacheguda - Guntakal Passenger",
       "type": "passenger",
-      "direction": "up",
-      "scheduledCrossingTime": "07:30",
+      "direction": "down",
+      "scheduledCrossingTime": "13:50",
       "days": [
+        0,
         1,
         2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ],
-      "typicalDelayMinutes": 15,
-      "isFreight": false
+      "typicalDelayMinutes": 0
     },
     {
-      "number": "57426",
-      "name": "Guntakal - Kacheguda Passenger",
+      "number": "12707",
+      "name": "AP Sampark Kranti (Tirupati - Hazrat Nizamuddin)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "14:10",
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17615",
+      "name": "Kacheguda - Tuticorin Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "16:44",
+      "days": [
+        1
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17024",
+      "name": "Tungabhadra Express (Kurnool City - Kacheguda)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "17:15",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "16353",
+      "name": "Kacheguda - Nagercoil Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "17:17",
+      "days": [
+        0
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "77648",
+      "name": "Raichur - Kacheguda Passenger",
       "type": "passenger",
-      "direction": "down",
-      "scheduledCrossingTime": "16:00",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "typicalDelayMinutes": 18,
-      "isFreight": false
-    },
-    {
-      "number": "40101",
-      "name": "Freight Train",
-      "type": "freight",
       "direction": "up",
-      "scheduledCrossingTime": "02:00",
+      "scheduledCrossingTime": "17:50",
       "days": [
+        0,
         1,
         2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ],
-      "typicalDelayMinutes": 20,
-      "isFreight": true
+      "typicalDelayMinutes": 0
     },
     {
-      "number": "40102",
-      "name": "Freight Train",
-      "type": "freight",
-      "direction": "down",
-      "scheduledCrossingTime": "11:00",
-      "days": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7
-      ],
-      "typicalDelayMinutes": 25,
-      "isFreight": true
-    },
-    {
-      "number": "40103",
-      "name": "Freight Train",
-      "type": "freight",
+      "number": "19714",
+      "name": "Kurnool City - Jaipur Express",
+      "type": "express",
       "direction": "up",
-      "scheduledCrossingTime": "22:30",
+      "scheduledCrossingTime": "18:15",
       "days": [
+        1
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "19559",
+      "name": "Tirupati - Okha Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "18:22",
+      "days": [
+        4
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17652",
+      "name": "Kacheguda - Chengalpattu Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "18:27",
+      "days": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17653",
+      "name": "Kacheguda - Puducherry Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "18:27",
+      "days": [
+        0,
+        3,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17253",
+      "name": "Guntur - Chhatrapati Sambhajinagar Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "18:56",
+      "days": [
+        0,
         1,
         2,
         3,
         4,
         5,
-        6,
-        7
+        6
       ],
-      "typicalDelayMinutes": 30,
-      "isFreight": true
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17027",
+      "name": "Hundry Express (Hyderabad - Kurnool City)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "18:57",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "11086",
+      "name": "Gwalior - SMVT Bengaluru Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "19:22",
+      "days": [
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12766",
+      "name": "Amravati - Tirupati Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "19:22",
+      "days": [
+        1,
+        4
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12770",
+      "name": "Seven Hills Express (Secunderabad - Tirupati)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "19:22",
+      "days": [
+        2,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "16734",
+      "name": "Okha - Rameswaram Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "19:22",
+      "days": [
+        3
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17430",
+      "name": "Akola - Tirupati Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "19:22",
+      "days": [
+        0
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17694",
+      "name": "Raichur - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "19:35",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "04113",
+      "name": "Prayagraj - Hubballi Special",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "19:40",
+      "days": [
+        0
+      ],
+      "typicalDelayMinutes": 0,
+      "validFrom": "2026-06-07",
+      "validUntil": "2026-12-27"
+    },
+    {
+      "number": "17435",
+      "name": "Kacheguda - Kurnool City Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "20:05",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12785",
+      "name": "Kacheguda - Ashokapuram Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "20:27",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0,
+      "validUntil": "2027-01-01"
+    },
+    {
+      "number": "17685",
+      "name": "Kacheguda - Ashokapuram Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "20:27",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0,
+      "validFrom": "2027-01-02"
+    },
+    {
+      "number": "16003",
+      "name": "Chennai Central - Nagarsol Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "20:43",
+      "days": [
+        0
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12790",
+      "name": "Kumta - Kacheguda Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "20:50",
+      "days": [
+        0,
+        4
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "16733",
+      "name": "Rameswaram - Okha Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "20:50",
+      "days": [
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "20704",
+      "name": "Vande Bharat (Yesvantpur - Kacheguda)",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "21:21",
+      "days": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12797",
+      "name": "Venkatadri Express (Kacheguda - Chittoor)",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "21:37",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "15023",
+      "name": "Gorakhpur - Yesvantpur Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "21:52",
+      "days": [
+        3
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17603",
+      "name": "Kacheguda - Yelahanka Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "22:32",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17252",
+      "name": "Kacheguda - Guntur Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "22:42",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "12975",
+      "name": "Mysuru - Jaipur Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "23:30",
+      "days": [
+        4,
+        6
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "17429",
+      "name": "Tirupati - Akola Express",
+      "type": "express",
+      "direction": "up",
+      "scheduledCrossingTime": "23:30",
+      "days": [
+        5
+      ],
+      "typicalDelayMinutes": 0
+    },
+    {
+      "number": "19301",
+      "name": "Dr. Ambedkar Nagar - Yesvantpur Express",
+      "type": "express",
+      "direction": "down",
+      "scheduledCrossingTime": "23:52",
+      "days": [
+        1
+      ],
+      "typicalDelayMinutes": 0
     }
-  ],
-  "lastUpdated": "2026-12-23T11:28:07.600Z",
-  "source": "Manual seed - South Central Railway timetable (updated via GitHub Actions)"
+  ]
 }

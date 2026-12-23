@@ -13,6 +13,8 @@ export interface TrainSchedule {
   days: number[]; // 0=Sunday, 1=Monday, ..., 6=Saturday
   typicalDelayMinutes: number;
   isFreight?: boolean;
+  validFrom?: string; // yyyy-MM-dd, first date the train passes the crossing
+  validUntil?: string; // yyyy-MM-dd, last date the train passes the crossing
   platform?: string;
 }
 
@@ -21,7 +23,8 @@ export interface CrossingConfig {
   name: string;
   lat: number;
   lon: number;
-  typicalClosureMinutes: number;
+  closesBeforeMinutes: number; // gate closes this long before the train passes
+  opensAfterMinutes: number; // gate reopens this long after the train passes
 }
 
 export interface CrossingData {
@@ -35,6 +38,7 @@ export interface NextTrain {
   train: TrainSchedule;
   scheduledCrossing: Date;
   estimatedCrossing: Date;
+  estimatedClosureStart: Date;
   estimatedClosureEnd: Date;
   delayMinutes: number;
   confidence: ConfidenceLevel;
@@ -42,8 +46,10 @@ export interface NextTrain {
 
 export interface CrossingState {
   events: TrainSchedule[];
+  crossing: CrossingConfig | null;
   currentStatus: CrossingStatus;
   nextTrains: NextTrain[];
+  reopensAt: Date | null; // set while closed
   lastUpdated: Date | null;
   confidence: ConfidenceLevel;
   userVote: UserVote;

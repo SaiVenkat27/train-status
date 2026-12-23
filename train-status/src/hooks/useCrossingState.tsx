@@ -1,6 +1,6 @@
 import { createContext, useContext, useReducer, useEffect, useCallback, useState } from 'react';
 import type { ReactNode } from 'react';
-import type { CrossingState, NextTrain, CrossingStatus, ConfidenceLevel, UserVote, CrossingData } from '../types/crossing';
+import type { CrossingState, UserVote, CrossingData } from '../types/crossing';
 import { computeCrossingStatus } from '../utils/schedule';
 
 interface CrossingContextValue extends CrossingState {
@@ -15,14 +15,16 @@ type Action =
   | { type: 'FETCH_START' }
   | { type: 'FETCH_SUCCESS'; payload: CrossingData }
   | { type: 'FETCH_ERROR'; payload: string }
-  | { type: 'COMPUTE_STATUS'; payload: { status: CrossingStatus; nextTrains: NextTrain[]; confidence: ConfidenceLevel } }
+  | { type: 'COMPUTE_STATUS'; payload: ReturnType<typeof computeCrossingStatus> }
   | { type: 'SET_VOTE'; payload: UserVote }
   | { type: 'UPDATE_VOTES'; payload: Map<string, { accurate: number; inaccurate: number }> };
 
 const initialState: CrossingState = {
   events: [],
+  crossing: null,
   currentStatus: 'open',
   nextTrains: [],
+  reopensAt: null,
   lastUpdated: null,
   confidence: 'high',
   userVote: null,
@@ -35,11 +37,11 @@ function reducer(state: CrossingState, action: Action): CrossingState {
     case 'FETCH_START':
       return { ...state, isLoading: true, error: null };
     case 'FETCH_SUCCESS':
-      return { ...state, events: action.payload.trains, lastUpdated: new Date(action.payload.lastUpdated), isLoading: false };
+      return { ...state, events: action.payload.trains, crossing: action.payload.crossing, lastUpdated: new Date(action.payload.lastUpdated), isLoading: false };
     case 'FETCH_ERROR':
       return { ...state, error: action.payload, isLoading: false };
     case 'COMPUTE_STATUS':
-      return { ...state, currentStatus: action.payload.status, nextTrains: action.payload.nextTrains, confidence: action.payload.confidence };
+      return { ...state, currentStatus: action.payload.status, nextTrains: action.payload.nextTrains, reopensAt: action.payload.reopensAt, confidence: action.payload.confidence };
     case 'SET_VOTE':
       return { ...state, userVote: action.payload };
     case 'UPDATE_VOTES':
@@ -91,32 +93,28 @@ export function CrossingProvider({ children }: CrossingProviderProps) {
   }, []);
 
   const computeStatus = useCallback(() => {
-    const { status, nextTrains, confidence } = computeCrossingStatus(
-      state.events,
-      {
-        id: 'MBNR-LC-01',
-        name: 'Mahabubnagar Railway Crossing',
-        lat: 16.74136,
-        lon: 77.98225,
-        typicalClosureMinutes: 4,
-      },
-      new Date(),
-      userVotes
-    );
-    dispatch({ type: 'COMPUTE_STATUS', payload: { status, nextTrains, confidence } });
-  }, [state.events, userVotes]);
+    if (!state.crossing) return;
+    dispatch({
+      type: 'COMPUTE_STATUS',
+      payload: computeCrossingStatus(state.events, state.crossing, new Date(), userVotes),
+    });
+  }, [state.events, state.crossing, userVotes]);
 
   // Initial fetch
   useEffect(() => {
     fetchData();
   }, [fetchData]);
 
-  // Recompute status when data or votes change
+  // Recompute status when data or votes change, as time passes, and when the app is reopened
   useEffect(() => {
-    if (state.events.length > 0) {
-      computeStatus();
-    }
-  }, [state.events, userVotes, computeStatus]);
+    computeStatus();
+    const interval = setInterval(computeStatus, 15 * 1000);
+    document.addEventListener('visibilitychange', computeStatus);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', computeStatus);
+    };
+  }, [computeStatus]);
 
   // Poll for updates every 2 minutes
   useEffect(() => {

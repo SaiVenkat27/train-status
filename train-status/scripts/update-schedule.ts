@@ -77,7 +77,8 @@ const CROSSING_CONFIG = {
   name: 'Mahabubnagar Railway Crossing',
   lat: 16.74136,
   lon: 77.98225,
-  typicalClosureMinutes: 4,
+  closesBeforeMinutes: 5,
+  opensAfterMinutes: 3,
 };
 
 async function fetchGTFSData(): Promise<{
@@ -124,9 +125,7 @@ function generateCrossingEvents(): any {
     readFileSync(join(process.cwd(), 'public', 'crossing-data.json'), 'utf-8')
   );
 
-  // Update lastUpdated timestamp
-  existingData.lastUpdated = new Date().toISOString();
-  existingData.source = 'Manual seed - South Central Railway timetable (updated via GitHub Actions)';
+  // lastUpdated is left alone: no feed is connected yet, so the timetable has not changed
 
   return existingData;
 }
@@ -143,7 +142,7 @@ async function main() {
 
     // Write updated data
     const outputPath = join(process.cwd(), 'public', 'crossing-data.json');
-    writeFileSync(outputPath, JSON.stringify(crossingData, null, 2));
+    writeFileSync(outputPath, JSON.stringify(crossingData, null, 2) + '\n');
 
     console.log('✅ Schedule updated successfully');
     console.log(`📅 Last updated: ${crossingData.lastUpdated}`);

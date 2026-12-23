@@ -48,7 +48,7 @@ function App() {
                 <div>
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-1">How it works</h3>
                   <p className="text-gray-600 dark:text-gray-400">
-                    This app predicts crossing closures using train timetables and historical delay patterns.
+                    This app predicts crossing closures using train timetables. It does not know about freight trains or live delays.
                     Real-time data from railway APIs will be added when available.
                   </p>
                 </div>
@@ -58,8 +58,8 @@ function App() {
                 <div>
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-1">Data updates</h3>
                   <p className="text-gray-600 dark:text-gray-400">
-                    Schedule refreshes every 2 minutes. Timetable updates weekly via automated pipeline.
-                    Last updated timestamp shown above.
+                    Status refreshes every few seconds. The timetable is updated by hand for now.
+                    Its date is shown above.
                   </p>
                 </div>
               </div>
